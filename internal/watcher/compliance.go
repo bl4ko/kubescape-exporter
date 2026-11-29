@@ -15,13 +15,11 @@ import (
 	"github.com/bl4ko/kubescape-exporter/internal/store"
 )
 
-// ComplianceWatcher watches WorkloadConfigurationScanSummary CRDs and populates the store.
 type ComplianceWatcher struct {
 	client spdxclient.SpdxV1beta1Interface
 	store  *store.Store
 }
 
-// NewComplianceWatcher creates a new ComplianceWatcher.
 func NewComplianceWatcher(client spdxclient.SpdxV1beta1Interface, s *store.Store) *ComplianceWatcher {
 	return &ComplianceWatcher{
 		client: client,
@@ -29,7 +27,6 @@ func NewComplianceWatcher(client spdxclient.SpdxV1beta1Interface, s *store.Store
 	}
 }
 
-// Start begins watching WorkloadConfigurationScanSummaries with automatic reconnection.
 func (w *ComplianceWatcher) Start(ctx context.Context) {
 	RunWithRetry(ctx, "compliance", w.run)
 }

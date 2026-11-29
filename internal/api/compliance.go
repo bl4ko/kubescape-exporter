@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-// ComplianceResponse is the JSON representation of a single compliance check result.
 type ComplianceResponse struct {
 	Namespace    string `json:"namespace"`
 	Workload     string `json:"workload"`
@@ -16,7 +15,6 @@ type ComplianceResponse struct {
 	Status       string `json:"status"`
 }
 
-// ComplianceSummaryResponse is the JSON representation of aggregated compliance counts.
 type ComplianceSummaryResponse struct {
 	Namespace    string                    `json:"namespace"`
 	Workload     string                    `json:"workload"`
@@ -24,15 +22,12 @@ type ComplianceSummaryResponse struct {
 	Counts       []ComplianceSeverityCount `json:"counts"`
 }
 
-// ComplianceSeverityCount holds a count of compliance results for a given severity and status.
 type ComplianceSeverityCount struct {
 	Severity string `json:"severity"`
 	Status   string `json:"status"`
 	Count    int    `json:"count"`
 }
 
-// listCompliance handles GET /api/v1/compliance.
-// Query params: namespace, workload, severity, status (passed/failed).
 func (s *Server) listCompliance(w http.ResponseWriter, r *http.Request) {
 	qNamespace := r.URL.Query().Get("namespace")
 	qWorkload := r.URL.Query().Get("workload")
@@ -73,8 +68,6 @@ func (s *Server) listCompliance(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, results)
 }
 
-// complianceSummary handles GET /api/v1/compliance/summary.
-// Query params: namespace.
 func (s *Server) complianceSummary(w http.ResponseWriter, r *http.Request) {
 	qNamespace := r.URL.Query().Get("namespace")
 	compliance := s.store.GetAllCompliance()

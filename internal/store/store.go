@@ -5,7 +5,6 @@ import (
 	"sync/atomic"
 )
 
-// Store holds all vulnerability and compliance data in memory.
 type Store struct {
 	mu         sync.RWMutex
 	images     map[string]*ImageData
@@ -16,7 +15,6 @@ type Store struct {
 	complianceReady atomic.Bool
 }
 
-// New creates a new empty Store.
 func New() *Store {
 	return &Store{
 		images:     make(map[string]*ImageData),
@@ -25,49 +23,42 @@ func New() *Store {
 	}
 }
 
-// UpdateImage adds or updates image vulnerability data for the given manifest name.
 func (s *Store) UpdateImage(manifestName string, data *ImageData) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.images[manifestName] = data
 }
 
-// DeleteImage removes image vulnerability data for the given manifest name.
 func (s *Store) DeleteImage(manifestName string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	delete(s.images, manifestName)
 }
 
-// UpdateWorkload adds or updates workload vulnerability data.
 func (s *Store) UpdateWorkload(key WorkloadKey, data *WorkloadData) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.workloads[key] = data
 }
 
-// DeleteWorkload removes workload vulnerability data.
 func (s *Store) DeleteWorkload(key WorkloadKey) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	delete(s.workloads, key)
 }
 
-// UpdateCompliance adds or updates compliance data for the given workload.
 func (s *Store) UpdateCompliance(key WorkloadKey, data *ComplianceData) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.compliance[key] = data
 }
 
-// DeleteCompliance removes compliance data for the given workload.
 func (s *Store) DeleteCompliance(key WorkloadKey) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	delete(s.compliance, key)
 }
 
-// GetAllImages returns a deep copy of all image vulnerability data.
 func (s *Store) GetAllImages() map[string]*ImageData {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -81,7 +72,6 @@ func (s *Store) GetAllImages() map[string]*ImageData {
 	return out
 }
 
-// GetAllWorkloads returns a deep copy of all workload vulnerability data.
 func (s *Store) GetAllWorkloads() map[WorkloadKey]*WorkloadData {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -95,7 +85,6 @@ func (s *Store) GetAllWorkloads() map[WorkloadKey]*WorkloadData {
 	return out
 }
 
-// GetAllCompliance returns a deep copy of all compliance data.
 func (s *Store) GetAllCompliance() map[WorkloadKey]*ComplianceData {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -109,17 +98,14 @@ func (s *Store) GetAllCompliance() map[WorkloadKey]*ComplianceData {
 	return out
 }
 
-// SetVulnReady marks the vulnerability data as ready.
 func (s *Store) SetVulnReady() {
 	s.vulnReady.Store(true)
 }
 
-// SetComplianceReady marks the compliance data as ready.
 func (s *Store) SetComplianceReady() {
 	s.complianceReady.Store(true)
 }
 
-// IsReady returns true when both vulnerability and compliance data have been loaded.
 func (s *Store) IsReady() bool {
 	return s.vulnReady.Load() && s.complianceReady.Load()
 }

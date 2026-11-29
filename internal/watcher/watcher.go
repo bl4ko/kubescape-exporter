@@ -11,9 +11,6 @@ const (
 	maxBackoff     = 60 * time.Second
 )
 
-// RunWithRetry runs fn in a loop with exponential backoff on errors.
-// On success (fn returns nil), backoff resets to initialBackoff.
-// Respects ctx cancellation.
 func RunWithRetry(ctx context.Context, name string, fn func(ctx context.Context) error) {
 	backoff := initialBackoff
 

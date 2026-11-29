@@ -10,17 +10,12 @@ import (
 	"k8s.io/client-go/tools/clientcmd"
 )
 
-// ResourceVersionFullSpec is the resource version that tells the Kubescape
-// storage server to return the full spec (not the summary).
 const ResourceVersionFullSpec = "full"
 
-// Client wraps the Kubescape typed clientset.
 type Client struct {
 	Clientset spdxclient.Interface
 }
 
-// New creates a new Client. It tries in-cluster config first, then falls back
-// to the given kubeconfig path.
 func New(kubeconfig string) (*Client, error) {
 	cfg, err := rest.InClusterConfig()
 	if err != nil {
@@ -39,8 +34,6 @@ func New(kubeconfig string) (*Client, error) {
 	return &Client{Clientset: cs}, nil
 }
 
-// FullSpecListOptions returns ListOptions that request the full spec from the
-// Kubescape storage server.
 func FullSpecListOptions() metav1.ListOptions {
 	return metav1.ListOptions{
 		ResourceVersion: ResourceVersionFullSpec,

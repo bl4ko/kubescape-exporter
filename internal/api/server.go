@@ -12,14 +12,12 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-// Server is the HTTP server exposing metrics and REST API endpoints.
 type Server struct {
 	store  *store.Store
 	mux    *http.ServeMux
 	server *http.Server
 }
 
-// NewServer creates a new Server with all routes registered.
 func NewServer(s *store.Store, port int) *Server {
 	mux := http.NewServeMux()
 
@@ -52,13 +50,11 @@ func NewServer(s *store.Store, port int) *Server {
 	return srv
 }
 
-// ListenAndServe starts the HTTP server.
 func (s *Server) ListenAndServe() error {
 	slog.Info("starting HTTP server", "addr", s.server.Addr)
 	return s.server.ListenAndServe()
 }
 
-// Shutdown gracefully shuts down the HTTP server.
 func (s *Server) Shutdown(ctx context.Context) error {
 	slog.Info("shutting down HTTP server")
 	return s.server.Shutdown(ctx)
