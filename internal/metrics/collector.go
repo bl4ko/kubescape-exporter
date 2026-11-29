@@ -7,14 +7,11 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 )
 
-// Collector implements prometheus.Collector and exposes Kubescape metrics
-// by reading from the in-memory store on each scrape.
 type Collector struct {
 	store   *store.Store
 	version string
 }
 
-// NewCollector creates a new Collector that reads from the given store.
 func NewCollector(s *store.Store, version string) *Collector {
 	return &Collector{
 		store:   s,
@@ -22,7 +19,6 @@ func NewCollector(s *store.Store, version string) *Collector {
 	}
 }
 
-// Describe sends all metric descriptors to the channel.
 func (c *Collector) Describe(ch chan<- *prometheus.Desc) {
 	ch <- vulnCountDesc
 	ch <- imageVulnCountDesc
@@ -33,7 +29,6 @@ func (c *Collector) Describe(ch chan<- *prometheus.Desc) {
 	ch <- complianceDetailDesc
 }
 
-// Collect gathers metrics from the store and sends them to the channel.
 func (c *Collector) Collect(ch chan<- prometheus.Metric) {
 	ch <- prometheus.MustNewConstMetric(exporterInfoDesc, prometheus.GaugeValue, 1, c.version)
 

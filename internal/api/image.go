@@ -6,7 +6,6 @@ import (
 	"github.com/bl4ko/kubescape-exporter/internal/store"
 )
 
-// ImageSummaryResponse is the JSON representation of an image with aggregated counts.
 type ImageSummaryResponse struct {
 	Name      string          `json:"name"`
 	Tag       string          `json:"tag"`
@@ -14,7 +13,6 @@ type ImageSummaryResponse struct {
 	TotalCVEs int             `json:"totalCVEs"`
 }
 
-// ImageDetailResponse is the JSON representation of an image with per-CVE details.
 type ImageDetailResponse struct {
 	Name string        `json:"name"`
 	Tag  string        `json:"tag"`
@@ -46,7 +44,6 @@ func imageSeverityCounts(cves []store.CVE) []SeverityCount {
 	return result
 }
 
-// listImages handles GET /api/v1/images.
 func (s *Server) listImages(w http.ResponseWriter, _ *http.Request) {
 	images := s.store.GetAllImages()
 
@@ -63,7 +60,6 @@ func (s *Server) listImages(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, results)
 }
 
-// getImage handles GET /api/v1/images/{name}.
 func (s *Server) getImage(w http.ResponseWriter, r *http.Request) {
 	name := r.PathValue("name")
 	if name == "" {

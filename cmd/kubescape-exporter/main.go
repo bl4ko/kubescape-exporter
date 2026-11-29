@@ -21,7 +21,6 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 )
 
-// version is injected at build time via -ldflags "-X main.version=...".
 var version = "dev"
 
 func main() {
