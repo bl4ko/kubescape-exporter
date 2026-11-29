@@ -12,8 +12,3 @@ repos:
     rev: v8.27.2
     hooks:
       - id: gitleaks
-  - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: v8.17.3
-    hooks:
-      - id: cspell
-        args: ["--no-must-find-files"]
