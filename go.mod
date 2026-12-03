@@ -3,7 +3,7 @@ module github.com/bl4ko/kubescape-exporter
 go 1.26.11
 
 require (
-	github.com/kubescape/storage v0.0.423
+	github.com/kubescape/storage v0.0.424
 	github.com/prometheus/client_golang v1.25.0
 	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.3
