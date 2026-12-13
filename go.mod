@@ -3,7 +3,7 @@ module github.com/bl4ko/kubescape-exporter
 go 1.26.11
 
 require (
-	github.com/kubescape/storage v0.0.434
+	github.com/kubescape/storage v0.0.436
 	github.com/prometheus/client_golang v1.25.0
 	k8s.io/apimachinery v0.37.4
 	k8s.io/client-go v0.37.4
@@ -153,7 +153,7 @@ require (
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 	go4.org/netipx v0.0.0-20231129151722-fdeea329fbba // indirect
 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.37.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
