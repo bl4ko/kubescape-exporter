@@ -23,5 +23,3 @@ then Watch from the list's resource version.
 
 - The initial List carries full specs; a reconnect through `RunWithRetry`
   relists with `"fullSpec"` instead of resuming the watch.
-- `internal/client` also defines `ResourceVersionFullSpec` and
-  `FullSpecListOptions` with the value `"full"`; the watchers do not use them.

@@ -5,12 +5,9 @@ import (
 	"log/slog"
 
 	spdxclient "github.com/kubescape/storage/pkg/generated/clientset/versioned"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
 )
-
-const ResourceVersionFullSpec = "full"
 
 type Client struct {
 	Clientset spdxclient.Interface
@@ -32,10 +29,4 @@ func New(kubeconfig string) (*Client, error) {
 	}
 
 	return &Client{Clientset: cs}, nil
-}
-
-func FullSpecListOptions() metav1.ListOptions {
-	return metav1.ListOptions{
-		ResourceVersion: ResourceVersionFullSpec,
-	}
 }

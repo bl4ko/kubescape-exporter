@@ -47,9 +47,3 @@ type ComplianceData struct {
 	Controls  []ComplianceControl
 	UpdatedAt time.Time
 }
-
-type SeverityCounts struct {
-	Severity string
-	Fixable  bool
-	Count    int
-}
